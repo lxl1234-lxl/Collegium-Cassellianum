@@ -1,9 +1,25 @@
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronUp, ChevronDown, AlertTriangle, Send } from "lucide-react";
 import ShieldBadge from "./ShieldBadge";
 import { motto, mailMessages } from "@/data/mailData";
 import { useMailStore } from "@/store/useMailStore";
 import MailActions from "./MailActions";
 import typhoonImage from "@/assets/typhoon-satellite.jpg";
+
+function LiveTime({ className }: { className?: string }) {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const label = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${now.getHours()}:${String(
+    now.getMinutes()
+  ).padStart(2, "0")}`;
+
+  return <div className={className}>{label}</div>;
+}
 
 export default function MailDetail() {
   const {
@@ -123,7 +139,7 @@ export default function MailDetail() {
             <div className="text-sm text-charcoal-light dark:text-combat-muted">
               收件人：{currentMail.recipient}
             </div>
-            <div className="text-xs text-gold-dark dark:text-combat-gold/70 mt-1">{currentMail.time}</div>
+            <LiveTime className="text-xs text-gold-dark dark:text-combat-gold/70 mt-1" />
           </div>
           <button
             type="button"
